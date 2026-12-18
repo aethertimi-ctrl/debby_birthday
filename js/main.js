@@ -126,13 +126,13 @@
   });
 
   /* ------------------------------------------------------------------
-     5b. Background music (activates automatically once music file exists)
+     5b. Background music (starts on "Open Your Surprise" click)
      ------------------------------------------------------------------ */
   const musicCfg = config.music || {};
   const musicBtn = $("#music-toggle");
   const musicLabel = $("#music-label");
   let bgAudio = null;
-  let musicReady = false;
+  let musicFailed = false;
   let musicFading = null;
 
   const setMusicUI = (playing) => {
@@ -144,20 +144,26 @@
   };
 
   const playMusic = () => {
-    if (!bgAudio || !musicReady) return;
+    if (!bgAudio || musicFailed) return;
     const targetVol = typeof musicCfg.volume === "number" ? Math.max(0, Math.min(1, musicCfg.volume)) : 0.45;
-    bgAudio.volume = 0;
+    try { bgAudio.volume = 0.05; } catch (e) {}
     const p = bgAudio.play();
     if (p && p.then) {
       p.then(() => {
+        if (musicBtn) musicBtn.hidden = false;
         setMusicUI(true);
         clearInterval(musicFading);
         musicFading = setInterval(() => {
           if (!bgAudio || bgAudio.paused) return clearInterval(musicFading);
-          bgAudio.volume = Math.min(targetVol, bgAudio.volume + 0.03);
-          if (bgAudio.volume >= targetVol) clearInterval(musicFading);
+          try {
+            bgAudio.volume = Math.min(targetVol, bgAudio.volume + 0.03);
+            if (bgAudio.volume >= targetVol) clearInterval(musicFading);
+          } catch (e) { clearInterval(musicFading); }
         }, 80);
       }).catch(() => setMusicUI(false));
+    } else {
+      if (musicBtn) musicBtn.hidden = false;
+      setMusicUI(true);
     }
   };
 
@@ -171,17 +177,16 @@
   if (musicCfg.src && musicBtn) {
     bgAudio = new Audio(musicCfg.src);
     bgAudio.loop = musicCfg.loop !== false;
-    bgAudio.preload = "metadata";
+    bgAudio.preload = "auto";
     bgAudio.addEventListener("canplay", () => {
-      musicReady = true;
-      musicBtn.hidden = false;
+      if (!musicFailed) musicBtn.hidden = false;
     }, { once: true });
     bgAudio.addEventListener("error", () => {
-      musicReady = false;
+      musicFailed = true;
       musicBtn.hidden = true;
     });
     musicBtn.addEventListener("click", () => {
-      if (!bgAudio || !musicReady) return;
+      if (!bgAudio || musicFailed) return;
       if (bgAudio.paused) playMusic();
       else pauseMusic();
     });
@@ -207,7 +212,7 @@
   openBtn.addEventListener("click", async () => {
     if (opened) return;
     opened = true;
-    if (bgAudio && musicReady && bgAudio.paused) playMusic();
+    if (bgAudio && !musicFailed && bgAudio.paused) playMusic();
     const r = openBtn.getBoundingClientRect();
     FX.twinkle(r.left + r.width / 2, r.top + r.height / 2, 22);
     intro.classList.add("is-opening");
