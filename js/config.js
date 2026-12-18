@@ -9,22 +9,22 @@
 
 window.BIRTHDAY_CONFIG = {
   /* The celebrant's name — appears in the welcome, hero, letter and finale. */
-  name: "Celebrant",
+  name: "Debby",
 
   /* Who the gift is from (used in the letter signature and footer). */
-  from: "[Your Name]",
+  from: "Gideon",
 
   /* Optional date label. Leave empty to show today's date automatically. */
   dateLabel: "",
 
   /* ---------- 1 · Welcome screen ---------- */
-  introEyebrow: "You are cordially invited",
+  introEyebrow: "For Gbemisola Esho",
   introMessage:
-    "Someone who adores you has put together a small exhibition in your honour — a few photographs, a letter, a cake, and one last surprise. Take a breath, and step inside.",
+    "Your best friend Gideon has put together a small exhibition in honour of Gbemisola Esho — a few photographs, a letter, a cake, and one last surprise. Take a breath, and step inside.",
 
   /* ---------- 2 · Hero ---------- */
   heroMessage:
-    "Today we celebrate the day the world became a little warmer, a little funnier, and far more interesting. This small gallery is a thank-you for every way you make life brighter.",
+    "Today we celebrate Gbemisola Esho — the day the world became a whole lot warmer, funnier, and far more interesting. This small gallery is a thank-you for every laugh, every real conversation, and every way you make life brighter.",
 
   /* ---------- 3 · The two photo frames ----------
      src:      path or URL to the photo, e.g. "images/photo-1.jpg".
@@ -36,22 +36,22 @@ window.BIRTHDAY_CONFIG = {
   photos: {
     one: {
       src: "",
-      alt: "Portrait of the celebrant",
-      title: "Portrait, in Good Light",
-      caption: "[Add a caption — the place, the year, the story]",
+      alt: "Portrait of Gbemisola Esho (Debby)",
+      title: "Gbemisola, in Good Light",
+      caption: "The smile that lights up every room before you even say a word.",
       position: "50% 30%",
     },
     two: {
       src: "",
-      alt: "A favourite moment with the celebrant",
+      alt: "A favourite moment with Debby",
       title: "A Moment Worth Keeping",
-      caption: "[Add a caption — what was happening just outside the frame]",
+      caption: "One of those unscripted moments that reminds me how lucky I am to have you as my best friend.",
       position: "50% 50%",
     },
   },
 
   curatorNote:
-    "Two moments, hung side by side — one to remember who you are, and one to remember how you shine. Every gallery has its favourite pieces; these are ours.",
+    "Two moments, hung side by side — one to remember who you are, and one to remember how you shine. Every gallery has its favourite pieces; these are mine.",
 
   /* Set to false before sending if you don't want the recipient to see the
      "Replace photo" controls under each frame. */
@@ -59,25 +59,25 @@ window.BIRTHDAY_CONFIG = {
 
   /* ---------- 4 · The letter ---------- */
   letter: [
-    "Happy birthday. I wanted to give you something you could come back to — not a card that gets tucked into a drawer, but a small room filled with how much you mean to the people around you.",
-    "You have a rare way of making ordinary days feel like occasions. The way you listen, the way you laugh, the way you show up when it matters — none of it goes unnoticed, even when we forget to say so.",
-    "So today, let me say it properly: thank you for being exactly who you are. I hope this year treats you as gently as you treat everyone else, and surprises you in all the best ways.",
-    "[Add a personal memory or inside joke here — it's the line they'll remember most.]",
+    "Happy birthday, Gbemisola. I wanted to give you something you could come back to — not just a birthday text that gets buried in chats, but a small room built to remind you how much you truly mean to the people lucky enough to know you.",
+    "Having you as a best friend is one of the realest blessings in my life. The way you listen without judgement, the way you laugh until everything feels lighter, and the way you show up when it actually counts — none of it ever goes unnoticed, even on the days I forget to say it out loud.",
+    "So today, let me say it properly: thank you for being unapologetically you, Debby. Thank you for the loyalty, the honest talks, the chaos, and the calm. I hope this new year treats you as kindly as you treat everyone else, opens every door you've been praying for, and surprises you in all the best ways.",
+    "No matter how much life grows or changes from here, just know you've always got a best friend in your corner cheering the loudest for you.",
   ],
-  signoff: "With all my love,",
+  signoff: "Always in your corner,",
 
   /* ---------- 5 · Make a wish ----------
      Number of candles (1–12). Purely decorative — set it to anything. */
   candles: 5,
   wishTitle: "Wish received.",
   wishMessage:
-    "Sealed, stamped, and sent off with the smoke. May it find its way back to you before the year is out.",
+    "Sealed, stamped, and sent off with the smoke. May every single thing you wished for find its way back to you before the year is out.",
 
   /* ---------- 6 · Finale ---------- */
   finalTitle: "Here’s to you,",
   finalMessage:
-    "To another year of adventures, quiet mornings, loud laughter, and everything in between. May it be your most beautiful chapter yet.",
-  envelopeNote: "With love, always.",
+    "To another year of big wins, loud laughter, peace of mind, and unforgettable memories. May this be your best chapter yet, Gbemisola.",
+  envelopeNote: "From your best friend, always.",
   closing:
-    "Thank you for walking through this little gallery. It was made for one visitor only — and that was always you. Happy birthday.",
+    "Thank you for walking through this little gallery, Debby. It was made for one visitor only — and that was always you. Happy birthday!",
 };
