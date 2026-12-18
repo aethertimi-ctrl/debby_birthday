@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en" class="is-locked">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Happy Birthday — A Private Exhibition</title>
+  <meta name="description" content="A small digital exhibition made for one birthday." />
+  <meta name="theme-color" content="#16110f" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l3 11 11 3-11 3-3 11-3-11-11-3 11-3z' fill='%23c8a35f'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Instrument+Sans:wght@400;500;600&family=Pinyon+Script&display=swap" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#hero">Skip to the celebration</a>
+
+  <!-- Paper grain: one static layer for the whole page -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Confetti & sparkles render here (idle when nothing is moving) -->
+  <canvas class="fx-canvas" id="fx" aria-hidden="true"></canvas>
+
+  <!-- ============================================================
+       1 · CINEMATIC WELCOME — theatre curtain + invitation card
+       ============================================================ -->
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-name" aria-describedby="intro-message">
+    <div class="curtain curtain--left" aria-hidden="true"></div>
+    <div class="curtain curtain--right" aria-hidden="true"></div>
+    <div class="intro__valance" aria-hidden="true"></div>
+    <div class="intro__light" aria-hidden="true"></div>
+    <div class="motes" aria-hidden="true" data-motes="18"></div>
+
+    <div class="invite">
+      <div class="invite__card">
+        <span class="invite__corner invite__corner--tl" aria-hidden="true"></span>
+        <span class="invite__corner invite__corner--tr" aria-hidden="true"></span>
+        <span class="invite__corner invite__corner--bl" aria-hidden="true"></span>
+        <span class="invite__corner invite__corner--br" aria-hidden="true"></span>
+
+        <p class="eyebrow invite__eyebrow" data-bind="introEyebrow"></p>
+        <p class="invite__greeting" data-split="chars">Happy Birthday</p>
+        <p class="invite__name fit-name" id="intro-name" data-bind="name"></p>
+        <div class="ornament" aria-hidden="true"><span></span><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg><span></span></div>
+        <p class="invite__message" id="intro-message" data-bind="introMessage"></p>
+        <button class="btn btn--gold" id="open-surprise" type="button">
+          <span class="btn__label">Open Your Surprise</span>
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed exhibition wayfinding -->
+  <nav class="wayfinder" aria-label="Exhibition rooms">
+    <span class="wayfinder__num"><span id="room-num">01</span> / 05</span>
+    <span class="wayfinder__name" id="room-name">The Arrival</span>
+  </nav>
+
+  <main id="main" inert>
+    <!-- ============================================================
+         2 · HERO — the name as the centrepiece
+         ============================================================ -->
+    <section class="hero" id="hero" data-room="01" data-room-name="The Arrival" aria-labelledby="hero-title" tabindex="-1">
+      <div class="hero__meta" aria-hidden="true">
+        <span>N° 01</span>
+        <span>A Private Exhibition</span>
+        <span data-bind="dateLabel"></span>
+      </div>
+
+      <div class="hero__deco" aria-hidden="true">
+        <span class="hero__ring" data-parallax-mouse="18"></span>
+        <span class="spark spark--1" data-parallax-mouse="-30">✦</span>
+        <span class="spark spark--2" data-parallax-mouse="24">✦</span>
+        <span class="spark spark--3" data-parallax-mouse="-14">✧</span>
+        <span class="spark spark--4" data-parallax-mouse="36">✦</span>
+      </div>
+
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__happy" data-split="chars">Happy</span>
+        <span class="hero__name fit-name" data-bind="name" data-split="chars"></span>
+        <span class="hero__birthday" data-split="chars">Birthday</span>
+      </h1>
+
+      <div class="hero__foot">
+        <p class="hero__message" data-bind="heroMessage"></p>
+
+        <a class="badge" href="#gallery" aria-label="Enter the gallery">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <defs><path id="badge-circle" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>
+            <text><textPath href="#badge-circle">Enter the gallery · Enter the gallery ·</textPath></text>
+          </svg>
+          <span class="badge__arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Slow ribbon between rooms -->
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon__track" id="ribbon-track"></div>
+    </div>
+
+    <!-- ============================================================
+         3 · THE COLLECTION — exactly two photo frames
+         ============================================================ -->
+    <section class="gallery" id="gallery" data-room="02" data-room-name="The Collection" aria-labelledby="gallery-title">
+      <div class="gallery__spot gallery__spot--1" aria-hidden="true"></div>
+      <div class="gallery__spot gallery__spot--2" aria-hidden="true"></div>
+
+      <header class="section-head reveal">
+        <p class="eyebrow">Room II</p>
+        <h2 class="section-title" id="gallery-title" data-split="words">The Collection</h2>
+        <p class="section-lede" data-bind="curatorNote"></p>
+      </header>
+
+      <div class="gallery__wall">
+        <!-- PHOTO FRAME ONE — gilded portrait -->
+        <figure class="plate plate--one" data-frame="one">
+          <div class="plate__float" data-parallax="0.06">
+            <div class="frame frame--gilded reveal-frame" data-tilt>
+              <div class="frame__mat">
+                <div class="frame__window">
+                  <img class="frame__img" alt="" decoding="async" loading="lazy" />
+                  <div class="frame__empty">
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 52 24 32l10 12 8-9 14 17z"/><circle cx="44" cy="18" r="6"/></svg>
+                    <span>Plate I awaits a photograph</span>
+                  </div>
+                  <span class="frame__sheen" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="placard reveal">
+            <span class="placard__plate">Plate I</span>
+            <span class="placard__title" data-photo-title></span>
+            <span class="placard__caption" data-photo-caption></span>
+            <span class="placard__medium">Light, memory &amp; a very good day</span>
+            <span class="photo-tools">
+              <label class="link-btn">
+                <input class="sr-only" type="file" accept="image/*" data-photo-input />
+                <span data-photo-label>Add photo</span>
+              </label>
+              <button class="link-btn link-btn--muted" type="button" data-photo-reset hidden>Remove</button>
+            </span>
+          </figcaption>
+        </figure>
+
+        <!-- PHOTO FRAME TWO — floating landscape -->
+        <figure class="plate plate--two" data-frame="two">
+          <div class="plate__float" data-parallax="-0.04">
+            <div class="frame frame--float reveal-wipe">
+              <div class="frame__window">
+                <img class="frame__img frame__img--drift" alt="" decoding="async" loading="lazy" />
+                <div class="frame__empty">
+                  <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 52 24 32l10 12 8-9 14 17z"/><circle cx="44" cy="18" r="6"/></svg>
+                  <span>Plate II awaits a photograph</span>
+                </div>
+              </div>
+            </div>
+            <span class="frame__shadow-line" aria-hidden="true"></span>
+          </div>
+          <figcaption class="placard placard--right reveal">
+            <span class="placard__plate">Plate II</span>
+            <span class="placard__title" data-photo-title></span>
+            <span class="placard__caption" data-photo-caption></span>
+            <span class="placard__medium">Laughter, captured mid-sentence</span>
+            <span class="photo-tools">
+              <label class="link-btn">
+                <input class="sr-only" type="file" accept="image/*" data-photo-input />
+                <span data-photo-label>Add photo</span>
+              </label>
+              <button class="link-btn link-btn--muted" type="button" data-photo-reset hidden>Remove</button>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4 · THE LETTER
+         ============================================================ -->
+    <section class="letter" id="letter" data-room="03" data-room-name="A Letter" aria-labelledby="letter-title">
+      <article class="letter__paper reveal">
+        <header class="letter__head">
+          <p class="eyebrow">Room III · A Letter</p>
+          <h2 class="letter__title" id="letter-title">Dear <em data-bind="name"></em>,</h2>
+        </header>
+        <div class="letter__body" id="letter-body"></div>
+        <footer class="letter__sign">
+          <span data-bind="signoff"></span>
+          <span class="signature" data-bind="from"></span>
+        </footer>
+        <div class="seal" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><path d="M50 4c6 0 8 5 13 6s10-2 14 2 1 9 4 13 8 6 8 12-5 8-6 13 2 10-2 14-9 1-13 4-6 8-12 8-8-5-13-6-10 2-14-2-1-9-4-13-8-6-8-12 5-8 6-13-2-10 2-14 9-1 13-4 6-8 12-8z"/></svg>
+          <span>✦</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         5 · MAKE A WISH — cake, candles, confetti
+         ============================================================ -->
+    <section class="celebrate" id="celebrate" data-room="04" data-room-name="Make a Wish" aria-labelledby="celebrate-title">
+      <header class="section-head section-head--center reveal">
+        <p class="eyebrow">Room IV</p>
+        <h2 class="section-title" id="celebrate-title" data-split="words">Close your eyes.</h2>
+        <p class="section-lede">Make a wish, then blow out the candles — tap the button, tap each flame, or blow gently into your microphone.</p>
+      </header>
+
+      <div class="cake-stage reveal">
+        <div class="cake" id="cake">
+          <svg class="cake__svg" viewBox="0 0 400 320" aria-hidden="true">
+            <ellipse cx="200" cy="298" rx="188" ry="16" fill="#0b0807" opacity=".55"/>
+            <ellipse cx="200" cy="288" rx="178" ry="17" fill="#b8955a"/>
+            <ellipse cx="200" cy="284" rx="170" ry="14" fill="#e2cb98"/>
+            <!-- lower tier -->
+            <path d="M52 192v82a148 15 0 0 0 296 0v-82z" fill="#efe3cf"/>
+            <path d="M52 192v82a148 15 0 0 0 296 0v-82z" fill="url(#tierShade)"/>
+            <rect x="52" y="236" width="296" height="7" fill="#c8a35f"/>
+            <g fill="#e3c98f">
+              <circle cx="74" cy="252" r="2.4"/><circle cx="104" cy="254" r="2.4"/><circle cx="134" cy="255.5" r="2.4"/><circle cx="164" cy="256.5" r="2.4"/><circle cx="200" cy="257" r="2.4"/><circle cx="236" cy="256.5" r="2.4"/><circle cx="266" cy="255.5" r="2.4"/><circle cx="296" cy="254" r="2.4"/><circle cx="326" cy="252" r="2.4"/>
+            </g>
+            <ellipse cx="200" cy="192" rx="148" ry="15" fill="#6e1f2c"/>
+            <g fill="#6e1f2c">
+              <rect x="60" y="192" width="12" height="22" rx="6"/><rect x="88" y="196" width="10" height="34" rx="5"/><rect x="118" y="198" width="12" height="18" rx="6"/><rect x="150" y="200" width="10" height="28" rx="5"/><rect x="186" y="200" width="12" height="16" rx="6"/><rect x="222" y="200" width="10" height="30" rx="5"/><rect x="254" y="199" width="12" height="20" rx="6"/><rect x="290" y="196" width="10" height="26" rx="5"/><rect x="320" y="193" width="12" height="16" rx="6"/>
+            </g>
+            <ellipse cx="200" cy="189" rx="140" ry="11" fill="#f8efe0"/>
+            <!-- upper tier -->
+            <path d="M112 112v76a88 10 0 0 0 176 0v-76z" fill="#f4ead9"/>
+            <path d="M112 112v76a88 10 0 0 0 176 0v-76z" fill="url(#tierShade)"/>
+            <rect x="112" y="160" width="176" height="5" fill="#c8a35f"/>
+            <g fill="#c56b5c">
+              <circle cx="132" cy="140" r="3"/><circle cx="166" cy="142" r="3"/><circle cx="200" cy="143" r="3"/><circle cx="234" cy="142" r="3"/><circle cx="268" cy="140" r="3"/>
+            </g>
+            <ellipse cx="200" cy="112" rx="88" ry="10" fill="#fbf4e8"/>
+            <ellipse cx="200" cy="112" rx="88" ry="10" fill="none" stroke="#e3c98f" stroke-width="1.5"/>
+            <defs>
+              <linearGradient id="tierShade" x1="0" x2="1">
+                <stop offset="0" stop-color="#7a5a3a" stop-opacity=".28"/>
+                <stop offset=".35" stop-color="#fff" stop-opacity=".18"/>
+                <stop offset=".7" stop-color="#7a5a3a" stop-opacity="0"/>
+                <stop offset="1" stop-color="#7a5a3a" stop-opacity=".32"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="candles" id="candles" role="group" aria-label="Candles"></div>
+        </div>
+      </div>
+
+      <div class="wish" aria-live="polite">
+        <!-- Step 1: make a wish -->
+        <form class="wish__step is-active" id="wish-form" data-step="wish" autocomplete="off">
+          <label class="wish__label" for="wish-input">Whisper your wish <span>(it never leaves this page)</span></label>
+          <div class="wish__row">
+            <input class="wish__input" id="wish-input" type="text" maxlength="80" placeholder="I wish…" />
+            <button class="btn btn--gold btn--sm" type="submit"><span class="btn__label">Make my wish</span></button>
+          </div>
+          <button class="link-btn link-btn--light" type="button" id="wish-skip">Keep it a secret instead</button>
+        </form>
+
+        <!-- Step 2: blow -->
+        <div class="wish__step" data-step="blow">
+          <p class="wish__sent" id="wish-sent">Your wish is on its way.</p>
+          <div class="wish__actions">
+            <button class="btn btn--gold" type="button" id="blow-btn"><span class="btn__label">Blow out the candles</span></button>
+            <button class="link-btn link-btn--light" type="button" id="mic-btn" hidden>Use my microphone</button>
+          </div>
+          <p class="wish__hint" id="mic-status"></p>
+        </div>
+
+        <!-- Step 3: surprise -->
+        <div class="wish__step" data-step="done">
+          <div class="surprise">
+            <p class="eyebrow">A note, delivered</p>
+            <p class="surprise__title" data-bind="wishTitle"></p>
+            <p class="surprise__text" data-bind="wishMessage"></p>
+            <button class="link-btn link-btn--light" type="button" id="relight-btn">Light the candles again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6 · FINALE — the envelope
+         ============================================================ -->
+    <section class="finale" id="finale" data-room="05" data-room-name="The Last Surprise" aria-labelledby="finale-title">
+      <div class="motes motes--finale" aria-hidden="true" data-motes="14"></div>
+
+      <header class="section-head section-head--center reveal">
+        <p class="eyebrow">Room V</p>
+        <h2 class="section-title" id="finale-title" data-split="words">One last thing.</h2>
+      </header>
+
+      <div class="envelope-stage reveal">
+        <button class="envelope" id="envelope" type="button" aria-expanded="false" aria-controls="finale-reveal">
+          <span class="sr-only">Open the envelope</span>
+          <span class="envelope__back" aria-hidden="true"></span>
+          <span class="envelope__card" aria-hidden="true">
+            <span class="envelope__card-eyebrow">For</span>
+            <span class="envelope__card-name" data-bind="name"></span>
+            <span class="envelope__card-note" data-bind="envelopeNote"></span>
+          </span>
+          <span class="envelope__front" aria-hidden="true"></span>
+          <span class="envelope__flap" aria-hidden="true"></span>
+          <span class="envelope__seal" aria-hidden="true">✦</span>
+        </button>
+        <p class="envelope__hint" id="envelope-hint">Tap the envelope to open it</p>
+      </div>
+
+      <div class="finale__reveal" id="finale-reveal" hidden>
+        <p class="finale__title">
+          <span class="finale__lead" data-bind="finalTitle"></span>
+          <span class="finale__name fit-name" data-bind="name"></span>
+        </p>
+        <p class="finale__message" data-bind="finalMessage"></p>
+        <div class="ornament ornament--light" aria-hidden="true"><span></span><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg><span></span></div>
+        <p class="finale__closing" data-bind="closing"></p>
+        <div class="finale__actions">
+          <button class="btn btn--gold" type="button" id="encore-btn"><span class="btn__label">Celebrate once more</span></button>
+          <button class="link-btn link-btn--light" type="button" id="replay-btn">Begin again from the curtain</button>
+        </div>
+      </div>
+
+      <footer class="colophon">
+        <span>Made with love by <span data-bind="from"></span></span>
+        <span aria-hidden="true">✦</span>
+        <span>An exhibition for one</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/photos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
