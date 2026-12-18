@@ -126,6 +126,65 @@
   });
 
   /* ------------------------------------------------------------------
+     5b. Background music (activates automatically once music file exists)
+     ------------------------------------------------------------------ */
+  const musicCfg = config.music || {};
+  const musicBtn = $("#music-toggle");
+  const musicLabel = $("#music-label");
+  let bgAudio = null;
+  let musicReady = false;
+  let musicFading = null;
+
+  const setMusicUI = (playing) => {
+    if (!musicBtn) return;
+    musicBtn.classList.toggle("is-playing", playing);
+    musicBtn.setAttribute("aria-pressed", String(playing));
+    musicBtn.setAttribute("aria-label", playing ? "Pause music" : "Play music");
+    if (musicLabel) musicLabel.textContent = playing ? "Playing" : "Paused";
+  };
+
+  const playMusic = () => {
+    if (!bgAudio || !musicReady) return;
+    const targetVol = typeof musicCfg.volume === "number" ? Math.max(0, Math.min(1, musicCfg.volume)) : 0.45;
+    bgAudio.volume = 0;
+    const p = bgAudio.play();
+    if (p && p.then) {
+      p.then(() => {
+        setMusicUI(true);
+        clearInterval(musicFading);
+        musicFading = setInterval(() => {
+          if (!bgAudio || bgAudio.paused) return clearInterval(musicFading);
+          bgAudio.volume = Math.min(targetVol, bgAudio.volume + 0.03);
+          if (bgAudio.volume >= targetVol) clearInterval(musicFading);
+        }, 80);
+      }).catch(() => setMusicUI(false));
+    }
+  };
+
+  if (musicCfg.src && musicBtn) {
+    bgAudio = new Audio(musicCfg.src);
+    bgAudio.loop = musicCfg.loop !== false;
+    bgAudio.preload = "metadata";
+    bgAudio.addEventListener("canplay", () => {
+      musicReady = true;
+      musicBtn.hidden = false;
+    }, { once: true });
+    bgAudio.addEventListener("error", () => {
+      musicReady = false;
+      musicBtn.hidden = true;
+    });
+    musicBtn.addEventListener("click", () => {
+      if (!bgAudio || !musicReady) return;
+      if (bgAudio.paused) playMusic();
+      else {
+        clearInterval(musicFading);
+        bgAudio.pause();
+        setMusicUI(false);
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------
      6. Intro → open sequence
      ------------------------------------------------------------------ */
   const html = document.documentElement;
@@ -140,6 +199,7 @@
   openBtn.addEventListener("click", async () => {
     if (opened) return;
     opened = true;
+    if (bgAudio && musicReady && bgAudio.paused) playMusic();
     const r = openBtn.getBoundingClientRect();
     FX.twinkle(r.left + r.width / 2, r.top + r.height / 2, 22);
     intro.classList.add("is-opening");

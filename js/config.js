@@ -17,6 +17,16 @@ window.BIRTHDAY_CONFIG = {
   /* Optional date label. Leave empty to show today's date automatically. */
   dateLabel: "",
 
+  /* ---------- Background music ----------
+     Upload your song to music/birthday.mp3 (or change src to match your filename).
+     Once uploaded, it starts softly when she opens the surprise and can be
+     paused or resumed anytime from the bottom-right corner. */
+  music: {
+    src: "music/birthday.mp3",
+    volume: 0.45,
+    loop: true,
+  },
+
   /* ---------- 1 · Welcome screen ---------- */
   introEyebrow: "Just for you, Gbemisola",
   introMessage:
