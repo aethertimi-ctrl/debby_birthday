@@ -71,6 +71,7 @@
       this.img.onload = () => this.root.classList.add("has-photo");
       this.img.onerror = () => this.empty();
       this.img.src = src;
+      if (this.img.complete && this.img.naturalWidth > 0) this.root.classList.add("has-photo");
       if (this.label) this.label.textContent = "Replace photo";
       if (this.resetBtn) this.resetBtn.hidden = !uploaded;
     }

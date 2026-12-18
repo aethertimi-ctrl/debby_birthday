@@ -126,14 +126,14 @@
   });
 
   /* ------------------------------------------------------------------
-     5b. Background music (starts on "Open Your Surprise" click)
+     5b. Background music (in-DOM <audio> for reliable mobile playback)
      ------------------------------------------------------------------ */
   const musicCfg = config.music || {};
+  const bgAudio = $("#bg-music");
   const musicBtn = $("#music-toggle");
   const musicLabel = $("#music-label");
-  let bgAudio = null;
-  let musicFailed = false;
   let musicFading = null;
+  let wantMusic = false;
 
   const setMusicUI = (playing) => {
     if (!musicBtn) return;
@@ -144,57 +144,57 @@
   };
 
   const playMusic = () => {
-    if (!bgAudio || musicFailed) return;
+    if (!bgAudio || !musicCfg.src) return;
+    wantMusic = true;
     const targetVol = typeof musicCfg.volume === "number" ? Math.max(0, Math.min(1, musicCfg.volume)) : 0.45;
-    try { bgAudio.volume = 0.05; } catch (e) {}
+    try { bgAudio.volume = targetVol; } catch (e) {}
     const p = bgAudio.play();
     if (p && p.then) {
       p.then(() => {
-        if (musicBtn) musicBtn.hidden = false;
         setMusicUI(true);
-        clearInterval(musicFading);
-        musicFading = setInterval(() => {
-          if (!bgAudio || bgAudio.paused) return clearInterval(musicFading);
-          try {
-            bgAudio.volume = Math.min(targetVol, bgAudio.volume + 0.03);
-            if (bgAudio.volume >= targetVol) clearInterval(musicFading);
-          } catch (e) { clearInterval(musicFading); }
-        }, 80);
-      }).catch(() => setMusicUI(false));
+      }).catch(() => {
+        setMusicUI(false);
+        // If mobile browser blocked autoplay on first tap, retry on next user touch
+        const retry = () => {
+          if (wantMusic && bgAudio.paused) playMusic();
+        };
+        window.addEventListener("pointerdown", retry, { once: true, passive: true });
+      });
     } else {
-      if (musicBtn) musicBtn.hidden = false;
       setMusicUI(true);
     }
   };
 
   const pauseMusic = () => {
+    wantMusic = false;
     if (!bgAudio) return;
     clearInterval(musicFading);
     bgAudio.pause();
     setMusicUI(false);
   };
 
-  if (musicCfg.src && musicBtn) {
-    bgAudio = new Audio(musicCfg.src);
-    bgAudio.loop = musicCfg.loop !== false;
-    bgAudio.preload = "auto";
-    bgAudio.addEventListener("canplay", () => {
-      if (!musicFailed) musicBtn.hidden = false;
-    }, { once: true });
-    bgAudio.addEventListener("error", () => {
-      musicFailed = true;
+  if (bgAudio && musicBtn) {
+    if (!musicCfg.src) {
       musicBtn.hidden = true;
-    });
-    musicBtn.addEventListener("click", () => {
-      if (!bgAudio || musicFailed) return;
-      if (bgAudio.paused) playMusic();
-      else pauseMusic();
-    });
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) pauseMusic();
-    });
-    window.addEventListener("pagehide", pauseMusic);
-    window.addEventListener("beforeunload", pauseMusic);
+    } else {
+      bgAudio.loop = musicCfg.loop !== false;
+      const sourceEl = bgAudio.querySelector("source");
+      if (sourceEl && sourceEl.getAttribute("src") !== musicCfg.src) {
+        sourceEl.setAttribute("src", musicCfg.src);
+        bgAudio.load();
+      }
+      bgAudio.addEventListener("playing", () => setMusicUI(true));
+      bgAudio.addEventListener("pause", () => setMusicUI(false));
+      musicBtn.addEventListener("click", () => {
+        if (bgAudio.paused) playMusic();
+        else pauseMusic();
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) pauseMusic();
+      });
+      window.addEventListener("pagehide", pauseMusic);
+      window.addEventListener("beforeunload", pauseMusic);
+    }
   }
 
   /* ------------------------------------------------------------------
@@ -212,7 +212,7 @@
   openBtn.addEventListener("click", async () => {
     if (opened) return;
     opened = true;
-    if (bgAudio && !musicFailed && bgAudio.paused) playMusic();
+    if (bgAudio && musicCfg.src && bgAudio.paused) playMusic();
     const r = openBtn.getBoundingClientRect();
     FX.twinkle(r.left + r.width / 2, r.top + r.height / 2, 22);
     intro.classList.add("is-opening");
@@ -458,6 +458,7 @@
 
   micBtn.addEventListener("click", async () => {
     if (micStream) { stopMic(); micStatus.textContent = ""; return; }
+    pauseMusic();
     try {
       micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
     } catch (err) {
@@ -465,6 +466,7 @@
       return;
     }
     micCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (micCtx.state === "suspended") await micCtx.resume();
     const analyser = micCtx.createAnalyser();
     analyser.fftSize = 512;
     micCtx.createMediaStreamSource(micStream).connect(analyser);
@@ -518,6 +520,10 @@
 
   $("#replay-btn").addEventListener("click", async () => {
     // Reset the gift so it can be unwrapped again
+    stopMic();
+    micStatus.textContent = "";
+    pauseMusic();
+    if (bgAudio) { try { bgAudio.currentTime = 0; } catch (e) {} }
     envelope.classList.remove("is-open");
     envelope.setAttribute("aria-expanded", "false");
     envelope.querySelector(".sr-only").textContent = "Open the envelope";
