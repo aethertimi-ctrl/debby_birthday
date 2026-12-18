@@ -18,13 +18,13 @@ window.BIRTHDAY_CONFIG = {
   dateLabel: "",
 
   /* ---------- 1 · Welcome screen ---------- */
-  introEyebrow: "For Gbemisola Esho",
+  introEyebrow: "Just for you, Gbemisola",
   introMessage:
-    "Your best friend Gideon has put together a small exhibition in honour of Gbemisola Esho — a few photographs, a letter, a cake, and one last surprise. Take a breath, and step inside.",
+    "I put this together for you alone, Debby — a quiet little space with a couple of photos, a letter I’ve been meaning to write, a cake, and one last surprise. Take a breath, and come on in.",
 
   /* ---------- 2 · Hero ---------- */
   heroMessage:
-    "Today we celebrate Gbemisola Esho — the day the world became a whole lot warmer, funnier, and far more interesting. This small gallery is a thank-you for every laugh, every real conversation, and every way you make life brighter.",
+    "Today is all about you, Gbemisola Esho — the day the world got a whole lot warmer, funnier, and far more interesting. I made this just to say thank you for every laugh, every honest talk, and every way you make my life brighter.",
 
   /* ---------- 3 · The two photo frames ----------
      src:      path or URL to the photo, e.g. "images/photo-1.jpg".
@@ -38,7 +38,7 @@ window.BIRTHDAY_CONFIG = {
       src: "",
       alt: "Portrait of Gbemisola Esho (Debby)",
       title: "Gbemisola, in Good Light",
-      caption: "The smile that lights up every room before you even say a word.",
+      caption: "That effortless smile of yours — still one of my favourite sights.",
       position: "50% 30%",
     },
     two: {
@@ -51,7 +51,7 @@ window.BIRTHDAY_CONFIG = {
   },
 
   curatorNote:
-    "Two moments, hung side by side — one to remember who you are, and one to remember how you shine. Every gallery has its favourite pieces; these are mine.",
+    "Just two frames I wanted to keep right here for you — one for who you are, and one for how effortlessly you brighten a moment.",
 
   /* Set to false before sending if you don't want the recipient to see the
      "Replace photo" controls under each frame. */
@@ -59,10 +59,10 @@ window.BIRTHDAY_CONFIG = {
 
   /* ---------- 4 · The letter ---------- */
   letter: [
-    "Happy birthday, Gbemisola. I wanted to give you something you could come back to — not just a birthday text that gets buried in chats, but a small room built to remind you how much you truly mean to the people lucky enough to know you.",
-    "Having you as a best friend is one of the realest blessings in my life. The way you listen without judgement, the way you laugh until everything feels lighter, and the way you show up when it actually counts — none of it ever goes unnoticed, even on the days I forget to say it out loud.",
-    "So today, let me say it properly: thank you for being unapologetically you, Debby. Thank you for the loyalty, the honest talks, the chaos, and the calm. I hope this new year treats you as kindly as you treat everyone else, opens every door you've been praying for, and surprises you in all the best ways.",
-    "No matter how much life grows or changes from here, just know you've always got a best friend in your corner cheering the loudest for you.",
+    "Happy birthday, Gbemisola. I wanted to give you something that’s purely yours — not a quick birthday text that gets buried in chats, just a quiet little corner I made to remind you how much you mean to me.",
+    "Having you as my best friend is genuinely one of the best parts of my life. The way you listen without judgement, the way you make me laugh until everything feels lighter, and the way you always show up when it actually counts — none of it goes unnoticed, even on the days I forget to say it out loud.",
+    "So today, let me say it properly: thank you for being unapologetically you, Debby. Thank you for the loyalty, the real conversations, the chaos, and the calm. I hope this new year is gentle with you, opens every door you’ve been praying for, and surprises you in all the best ways.",
+    "No matter how much life grows or changes from here, just know you’ll always have me in your corner — cheering the loudest for you, every single time.",
   ],
   signoff: "Always in your corner,",
 
@@ -76,8 +76,8 @@ window.BIRTHDAY_CONFIG = {
   /* ---------- 6 · Finale ---------- */
   finalTitle: "Here’s to you,",
   finalMessage:
-    "To another year of big wins, loud laughter, peace of mind, and unforgettable memories. May this be your best chapter yet, Gbemisola.",
-  envelopeNote: "From your best friend, always.",
+    "To another year of big wins, loud laughter, peace of mind, and memories we’ll still be laughing about years from now. May this be your best chapter yet, Gbemisola.",
+  envelopeNote: "From Gideon, always.",
   closing:
-    "Thank you for walking through this little gallery, Debby. It was made for one visitor only — and that was always you. Happy birthday!",
+    "Thank you for taking a minute to walk through this, Debby. I made it for you and nobody else. Happy birthday.",
 };
