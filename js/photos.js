@@ -47,14 +47,16 @@
       this.resetBtn = root.querySelector("[data-photo-reset]");
       this.objectUrl = null;
 
-      root.querySelector("[data-photo-title]").textContent = this.cfg.title || "";
-      root.querySelector("[data-photo-caption]").textContent = this.cfg.caption || "";
+      const titleEl = root.querySelector("[data-photo-title]");
+      const captionEl = root.querySelector("[data-photo-caption]");
+      if (titleEl) titleEl.textContent = this.cfg.title || "";
+      if (captionEl) captionEl.textContent = this.cfg.caption || "";
       this.img.alt = this.cfg.alt || "";
       this.img.style.setProperty("--pos", this.cfg.position || "50% 50%");
 
       if (!allowUpload) root.classList.add("no-upload");
-      this.input.addEventListener("change", () => this.onFile());
-      this.resetBtn.addEventListener("click", () => this.reset());
+      if (this.input) this.input.addEventListener("change", () => this.onFile());
+      if (this.resetBtn) this.resetBtn.addEventListener("click", () => this.reset());
       this.init();
     }
 
@@ -69,8 +71,8 @@
       this.img.onload = () => this.root.classList.add("has-photo");
       this.img.onerror = () => this.empty();
       this.img.src = src;
-      this.label.textContent = "Replace photo";
-      this.resetBtn.hidden = !uploaded;
+      if (this.label) this.label.textContent = "Replace photo";
+      if (this.resetBtn) this.resetBtn.hidden = !uploaded;
     }
 
     showBlob(blob, uploaded) {
@@ -84,8 +86,8 @@
       this.img.onload = this.img.onerror = null;
       this.img.removeAttribute("src");
       this.root.classList.remove("has-photo");
-      this.label.textContent = "Add photo";
-      this.resetBtn.hidden = true;
+      if (this.label) this.label.textContent = "Add photo";
+      if (this.resetBtn) this.resetBtn.hidden = true;
     }
 
     async onFile() {

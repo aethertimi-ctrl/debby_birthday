@@ -463,7 +463,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 }
 .plate { position: relative; display: grid; gap: 1.6rem; }
 .plate--one { width: min(100%, 26rem); }
-.plate--two { width: 100%; }
+.plate--two { width: min(100%, 26rem); justify-self: end; }
 .plate__float { position: relative; will-change: transform; }
 
 /* Frame base */
@@ -546,7 +546,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   transition: transform .9s var(--ease-out), box-shadow .9s var(--ease-out);
   z-index: 1;
 }
-.frame--float .frame__window { aspect-ratio: 4 / 3; }
+.frame--float .frame__window { aspect-ratio: 7 / 10; }
 .frame__shadow-line {
   position: absolute; inset: 0; z-index: 0;
   border: 1px solid var(--gold);
@@ -907,8 +907,8 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
     align-items: start;
   }
   .plate--one { grid-column: 1 / span 5; width: auto; }
-  .plate--two { grid-column: 7 / span 6; margin-top: clamp(10rem, 22vw, 18rem); }
-  .frame--float .frame__window { aspect-ratio: 3 / 2; }
+  .plate--two { grid-column: 7 / span 5; width: auto; justify-self: stretch; margin-top: clamp(8rem, 16vw, 14rem); }
+  .frame--float .frame__window { aspect-ratio: 7 / 10; }
   .placard--right { justify-self: end; margin-right: 1rem; }
 
   .section-head { grid-template-columns: 1fr 1fr; align-items: end; column-gap: 3rem; }

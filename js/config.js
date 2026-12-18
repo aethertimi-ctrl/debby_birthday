@@ -35,18 +35,18 @@ window.BIRTHDAY_CONFIG = {
                nearer the top in view. Images are never stretched.            */
   photos: {
     one: {
-      src: "",
+      src: "images/debby-1.jpg",
       alt: "Portrait of Gbemisola Esho (Debby)",
-      title: "Gbemisola, in Good Light",
-      caption: "That effortless smile of yours — still one of my favourite sights.",
-      position: "50% 30%",
+      title: "",
+      caption: "",
+      position: "50% 42%",
     },
     two: {
-      src: "",
-      alt: "A favourite moment with Debby",
-      title: "A Moment Worth Keeping",
-      caption: "One of those unscripted moments that reminds me how lucky I am to have you as my best friend.",
-      position: "50% 50%",
+      src: "images/debby-2.jpg",
+      alt: "Full-length portrait of Gbemisola Esho (Debby)",
+      title: "",
+      caption: "",
+      position: "50% 58%",
     },
   },
 
@@ -55,7 +55,7 @@ window.BIRTHDAY_CONFIG = {
 
   /* Set to false before sending if you don't want the recipient to see the
      "Replace photo" controls under each frame. */
-  allowPhotoUpload: true,
+  allowPhotoUpload: false,
 
   /* ---------- 4 · The letter ---------- */
   letter: [
