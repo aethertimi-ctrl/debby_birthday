@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Happy Birthday — A Private Exhibition</title>
-  <meta name="description" content="A small digital exhibition made for one birthday." />
+  <title>Happy Birthday, Debby</title>
+  <meta name="description" content="A birthday note made just for Gbemisola Esho (Debby)." />
   <meta name="theme-color" content="#16110f" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l3 11 11 3-11 3-3 11-3-11-11-3 11-3z' fill='%23c8a35f'/%3E%3C/svg%3E" />
 
@@ -52,20 +52,20 @@
     </div>
   </div>
 
-  <!-- Fixed exhibition wayfinding -->
-  <nav class="wayfinder" aria-label="Exhibition rooms">
+  <!-- Fixed section wayfinding -->
+  <nav class="wayfinder" aria-label="Page sections">
     <span class="wayfinder__num"><span id="room-num">01</span> / 05</span>
-    <span class="wayfinder__name" id="room-name">The Arrival</span>
+    <span class="wayfinder__name" id="room-name">For You</span>
   </nav>
 
   <main id="main" inert>
     <!-- ============================================================
          2 · HERO — the name as the centrepiece
          ============================================================ -->
-    <section class="hero" id="hero" data-room="01" data-room-name="The Arrival" aria-labelledby="hero-title" tabindex="-1">
+    <section class="hero" id="hero" data-room="01" data-room-name="For You" aria-labelledby="hero-title" tabindex="-1">
       <div class="hero__meta" aria-hidden="true">
-        <span>N° 01</span>
-        <span>A Private Exhibition</span>
+        <span>01</span>
+        <span>Just for Gbemisola Esho</span>
         <span data-bind="dateLabel"></span>
       </div>
 
@@ -86,31 +86,31 @@
       <div class="hero__foot">
         <p class="hero__message" data-bind="heroMessage"></p>
 
-        <a class="badge" href="#gallery" aria-label="Enter the gallery">
+        <a class="badge" href="#gallery" aria-label="Scroll to photos">
           <svg viewBox="0 0 120 120" aria-hidden="true">
             <defs><path id="badge-circle" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>
-            <text><textPath href="#badge-circle">Enter the gallery · Enter the gallery ·</textPath></text>
+            <text><textPath href="#badge-circle">Keep scrolling · Just for you ·</textPath></text>
           </svg>
           <span class="badge__arrow" aria-hidden="true">↓</span>
         </a>
       </div>
     </section>
 
-    <!-- Slow ribbon between rooms -->
+    <!-- Slow ribbon between sections -->
     <div class="ribbon" aria-hidden="true">
       <div class="ribbon__track" id="ribbon-track"></div>
     </div>
 
     <!-- ============================================================
-         3 · THE COLLECTION — exactly two photo frames
+         3 · TWO MOMENTS — exactly two photo frames
          ============================================================ -->
-    <section class="gallery" id="gallery" data-room="02" data-room-name="The Collection" aria-labelledby="gallery-title">
+    <section class="gallery" id="gallery" data-room="02" data-room-name="Two Moments" aria-labelledby="gallery-title">
       <div class="gallery__spot gallery__spot--1" aria-hidden="true"></div>
       <div class="gallery__spot gallery__spot--2" aria-hidden="true"></div>
 
       <header class="section-head reveal">
-        <p class="eyebrow">Room II</p>
-        <h2 class="section-title" id="gallery-title" data-split="words">The Collection</h2>
+        <p class="eyebrow">02 · Photos</p>
+        <h2 class="section-title" id="gallery-title" data-split="words">Two Moments</h2>
         <p class="section-lede" data-bind="curatorNote"></p>
       </header>
 
@@ -124,7 +124,7 @@
                   <img class="frame__img" alt="" decoding="async" loading="lazy" />
                   <div class="frame__empty">
                     <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 52 24 32l10 12 8-9 14 17z"/><circle cx="44" cy="18" r="6"/></svg>
-                    <span>Plate I awaits a photograph</span>
+                    <span>Photo I goes here</span>
                   </div>
                   <span class="frame__sheen" aria-hidden="true"></span>
                 </div>
@@ -132,7 +132,7 @@
             </div>
           </div>
           <figcaption class="placard reveal">
-            <span class="placard__plate">Plate I</span>
+            <span class="placard__plate">I</span>
             <span class="placard__title" data-photo-title></span>
             <span class="placard__caption" data-photo-caption></span>
             <span class="placard__medium">Light, memory &amp; a very good day</span>
@@ -154,14 +154,14 @@
                 <img class="frame__img frame__img--drift" alt="" decoding="async" loading="lazy" />
                 <div class="frame__empty">
                   <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 52 24 32l10 12 8-9 14 17z"/><circle cx="44" cy="18" r="6"/></svg>
-                  <span>Plate II awaits a photograph</span>
+                  <span>Photo II goes here</span>
                 </div>
               </div>
             </div>
             <span class="frame__shadow-line" aria-hidden="true"></span>
           </div>
           <figcaption class="placard placard--right reveal">
-            <span class="placard__plate">Plate II</span>
+            <span class="placard__plate">II</span>
             <span class="placard__title" data-photo-title></span>
             <span class="placard__caption" data-photo-caption></span>
             <span class="placard__medium">Laughter, captured mid-sentence</span>
@@ -183,7 +183,7 @@
     <section class="letter" id="letter" data-room="03" data-room-name="A Letter" aria-labelledby="letter-title">
       <article class="letter__paper reveal">
         <header class="letter__head">
-          <p class="eyebrow">Room III · A Letter</p>
+          <p class="eyebrow">03 · A Letter</p>
           <h2 class="letter__title" id="letter-title">Dear <em data-bind="name"></em>,</h2>
         </header>
         <div class="letter__body" id="letter-body"></div>
@@ -203,7 +203,7 @@
          ============================================================ -->
     <section class="celebrate" id="celebrate" data-room="04" data-room-name="Make a Wish" aria-labelledby="celebrate-title">
       <header class="section-head section-head--center reveal">
-        <p class="eyebrow">Room IV</p>
+        <p class="eyebrow">04 · Make a Wish</p>
         <h2 class="section-title" id="celebrate-title" data-split="words">Close your eyes.</h2>
         <p class="section-lede">Make a wish, then blow out the candles — tap the button, tap each flame, or blow gently into your microphone.</p>
       </header>
@@ -284,11 +284,11 @@
     <!-- ============================================================
          6 · FINALE — the envelope
          ============================================================ -->
-    <section class="finale" id="finale" data-room="05" data-room-name="The Last Surprise" aria-labelledby="finale-title">
+    <section class="finale" id="finale" data-room="05" data-room-name="One Last Thing" aria-labelledby="finale-title">
       <div class="motes motes--finale" aria-hidden="true" data-motes="14"></div>
 
       <header class="section-head section-head--center reveal">
-        <p class="eyebrow">Room V</p>
+        <p class="eyebrow">05 · One Last Thing</p>
         <h2 class="section-title" id="finale-title" data-split="words">One last thing.</h2>
       </header>
 
@@ -323,9 +323,9 @@
       </div>
 
       <footer class="colophon">
-        <span>Made with love by <span data-bind="from"></span></span>
+        <span>Made just for Gbemisola Esho</span>
         <span aria-hidden="true">✦</span>
-        <span>An exhibition for one</span>
+        <span>From <span data-bind="from"></span></span>
       </footer>
     </section>
   </main>
