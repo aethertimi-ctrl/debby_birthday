@@ -161,6 +161,13 @@
     }
   };
 
+  const pauseMusic = () => {
+    if (!bgAudio) return;
+    clearInterval(musicFading);
+    bgAudio.pause();
+    setMusicUI(false);
+  };
+
   if (musicCfg.src && musicBtn) {
     bgAudio = new Audio(musicCfg.src);
     bgAudio.loop = musicCfg.loop !== false;
@@ -176,12 +183,13 @@
     musicBtn.addEventListener("click", () => {
       if (!bgAudio || !musicReady) return;
       if (bgAudio.paused) playMusic();
-      else {
-        clearInterval(musicFading);
-        bgAudio.pause();
-        setMusicUI(false);
-      }
+      else pauseMusic();
     });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) pauseMusic();
+    });
+    window.addEventListener("pagehide", pauseMusic);
+    window.addEventListener("beforeunload", pauseMusic);
   }
 
   /* ------------------------------------------------------------------
