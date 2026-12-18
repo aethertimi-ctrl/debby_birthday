@@ -15,7 +15,7 @@ window.BIRTHDAY_CONFIG = {
   from: "Gideon",
 
   /* Optional date label. Leave empty to show today's date automatically. */
-  dateLabel: "",
+  dateLabel: "18 December 2026",
 
   /* ---------- Background music ----------
      Upload your song to music/birthday.mp3 (or change src to match your filename).
