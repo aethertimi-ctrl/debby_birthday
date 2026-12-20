@@ -118,11 +118,61 @@
   track.append(ribbonItem(), ribbonItem());
 
   /* ------------------------------------------------------------------
-     5. The two photo frames
+     5. Dynamic photo gallery — renders one frame per photo in config.js
      ------------------------------------------------------------------ */
-  const photos = config.photos || {};
-  $$("[data-frame]").forEach((el) => {
-    new window.PhotoFrame(el, photos[el.dataset.frame], { allowUpload: config.allowPhotoUpload !== false });
+  const galleryWall = $("#gallery-wall");
+  const photoList = Array.isArray(config.photos)
+    ? config.photos
+    : Object.values(config.photos || {});
+
+  if (galleryWall && photoList.length) {
+    const frag = document.createDocumentFragment();
+    photoList.forEach((item, idx) => {
+      const style = item.style || (idx % 2 === 0 ? "gilded" : "float");
+      const fig = document.createElement("figure");
+      fig.className = `plate plate--${style}`;
+      fig.dataset.frame = `photo-${idx + 1}`;
+      const parallax = idx % 2 === 0 ? "0.04" : "-0.04";
+
+      if (style === "gilded") {
+        fig.innerHTML = `
+          <div class="plate__float" data-parallax="${parallax}">
+            <div class="frame frame--gilded reveal-frame" data-tilt>
+              <div class="frame__mat">
+                <div class="frame__window">
+                  <img class="frame__img" alt="" decoding="async" loading="lazy" />
+                  <div class="frame__empty">
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 52 24 32l10 12 8-9 14 17z"/><circle cx="44" cy="18" r="6"/></svg>
+                    <span>Photo ${idx + 1}</span>
+                  </div>
+                  <span class="frame__sheen" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+          </div>`;
+      } else {
+        fig.innerHTML = `
+          <div class="plate__float" data-parallax="${parallax}">
+            <div class="frame frame--float reveal-wipe">
+              <div class="frame__window">
+                <img class="frame__img frame__img--drift" alt="" decoding="async" loading="lazy" />
+                <div class="frame__empty">
+                  <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 52 24 32l10 12 8-9 14 17z"/><circle cx="44" cy="18" r="6"/></svg>
+                  <span>Photo ${idx + 1}</span>
+                </div>
+              </div>
+            </div>
+            <span class="frame__shadow-line" aria-hidden="true"></span>
+          </div>`;
+      }
+      frag.appendChild(fig);
+    });
+    galleryWall.appendChild(frag);
+  }
+
+  $$("[data-frame]").forEach((el, idx) => {
+    const item = photoList[idx] || {};
+    new window.PhotoFrame(el, item, { allowUpload: config.allowPhotoUpload !== false });
   });
 
   /* ------------------------------------------------------------------

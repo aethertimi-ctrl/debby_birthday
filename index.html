@@ -111,53 +111,19 @@
     </div>
 
     <!-- ============================================================
-         3 · TWO MOMENTS — exactly two photo frames
+         3 · MOMENTS — dynamic photo gallery
          ============================================================ -->
-    <section class="gallery" id="gallery" data-room="02" data-room-name="Two Moments" aria-labelledby="gallery-title">
+    <section class="gallery" id="gallery" data-room="02" data-room-name="Moments" aria-labelledby="gallery-title">
       <div class="gallery__spot gallery__spot--1" aria-hidden="true"></div>
       <div class="gallery__spot gallery__spot--2" aria-hidden="true"></div>
 
       <header class="section-head reveal">
         <p class="eyebrow">02 · Photos</p>
-        <h2 class="section-title" id="gallery-title" data-split="words">Two Moments</h2>
+        <h2 class="section-title" id="gallery-title" data-split="words">Moments</h2>
         <p class="section-lede" data-bind="curatorNote"></p>
       </header>
 
-      <div class="gallery__wall">
-        <!-- PHOTO FRAME ONE — gilded portrait -->
-        <figure class="plate plate--one" data-frame="one">
-          <div class="plate__float" data-parallax="0.06">
-            <div class="frame frame--gilded reveal-frame" data-tilt>
-              <div class="frame__mat">
-                <div class="frame__window">
-                  <img class="frame__img" alt="" decoding="async" loading="lazy" />
-                  <div class="frame__empty">
-                    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 52 24 32l10 12 8-9 14 17z"/><circle cx="44" cy="18" r="6"/></svg>
-                    <span>Photo I goes here</span>
-                  </div>
-                  <span class="frame__sheen" aria-hidden="true"></span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </figure>
-
-        <!-- PHOTO FRAME TWO — floating portrait -->
-        <figure class="plate plate--two" data-frame="two">
-          <div class="plate__float" data-parallax="-0.04">
-            <div class="frame frame--float reveal-wipe">
-              <div class="frame__window">
-                <img class="frame__img frame__img--drift" alt="" decoding="async" loading="lazy" />
-                <div class="frame__empty">
-                  <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 52 24 32l10 12 8-9 14 17z"/><circle cx="44" cy="18" r="6"/></svg>
-                  <span>Photo II goes here</span>
-                </div>
-              </div>
-            </div>
-            <span class="frame__shadow-line" aria-hidden="true"></span>
-          </div>
-        </figure>
-      </div>
+      <div class="gallery__wall" id="gallery-wall"></div>
     </section>
 
     <!-- ============================================================

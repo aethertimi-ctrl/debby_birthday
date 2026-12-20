@@ -30,38 +30,28 @@ window.BIRTHDAY_CONFIG = {
   /* ---------- 1 · Welcome screen ---------- */
   introEyebrow: "Just for you, Gbemisola",
   introMessage:
-    "I put this together for you alone, Debby — a quiet little space with a couple of photos, a letter I’ve been meaning to write, a cake, and one last surprise. Take a breath, and come on in.",
+    "I put this together for you alone, Debby — a quiet little space with your favourite shots, a letter I’ve been meaning to write, a cake, and one last surprise. Take a breath, and come on in.",
 
   /* ---------- 2 · Hero ---------- */
   heroMessage:
     "Today is all about you, Gbemisola Esho — the day the world got a whole lot warmer, funnier, and far more interesting. I made this just to say thank you for every laugh, every honest talk, and every way you make my life brighter.",
 
-  /* ---------- 3 · The two photo frames ----------
-     src:      path or URL to the photo, e.g. "images/photo-1.jpg".
-               Leave "" to show the elegant empty frame until a photo is added.
-               (Photos can also be uploaded straight into each frame in the
-               browser — they're kept on that device at original quality.)
-     position: object-position used for cropping, e.g. "50% 30%" keeps a face
-               nearer the top in view. Images are never stretched.            */
-  photos: {
-    one: {
-      src: "images/debby-1.jpg",
-      alt: "Portrait of Gbemisola Esho (Debby)",
-      title: "",
-      caption: "",
-      position: "50% 42%",
-    },
-    two: {
-      src: "images/debby-2.jpg",
-      alt: "Full-length portrait of Gbemisola Esho (Debby)",
-      title: "",
-      caption: "",
-      position: "50% 58%",
-    },
-  },
+  /* ---------- 3 · Photo gallery ----------
+     The gallery automatically adapts to however many photos are listed here.
+     style: "gilded" (gold frame + mat) or "float" (slim black + gold offset). */
+  photos: [
+    { src: "images/photo-1.jpg", alt: "Gbemisola Esho (Debby) — studio portrait 1", position: "50% 50%", style: "gilded" },
+    { src: "images/photo-2.jpg", alt: "Gbemisola Esho (Debby) — studio portrait 2", position: "50% 50%", style: "float" },
+    { src: "images/photo-3.jpg", alt: "Gbemisola Esho (Debby) — studio portrait 3", position: "50% 50%", style: "float" },
+    { src: "images/photo-4.jpg", alt: "Gbemisola Esho (Debby) — studio portrait 4", position: "50% 50%", style: "gilded" },
+    { src: "images/photo-5.jpg", alt: "Gbemisola Esho (Debby) — studio portrait 5", position: "50% 50%", style: "gilded" },
+    { src: "images/photo-6.jpg", alt: "Gbemisola Esho (Debby) — studio portrait 6", position: "50% 50%", style: "float" },
+    { src: "images/photo-7.jpg", alt: "Gbemisola Esho (Debby) — studio portrait 7", position: "50% 50%", style: "float" },
+    { src: "images/photo-8.jpg", alt: "Gbemisola Esho (Debby) — studio portrait 8", position: "50% 50%", style: "gilded" },
+  ],
 
   curatorNote:
-    "Just two frames I wanted to keep right here for you — one for who you are, and one for how effortlessly you brighten a moment.",
+    "Eight frames I wanted to keep right here for you — every shot capturing who you are and how effortlessly you light up a moment.",
 
   /* Set to false before sending if you don't want the recipient to see the
      "Replace photo" controls under each frame. */
